@@ -1,8 +1,54 @@
-Para o H2 Console
+**THUNDER CLIENT**
 
-Para acessar o H2 Console:
+*PASSO 1: Criar novo motorista*
 
-    Vá para: http://localhost:8080/h2-console
+- POST http://localhost:8080/drivers
+- Body(json):
+{
+  "name": "José Pereira",
+  "birthDate": "1988-03-22",
+  "numero": 789
+}
+
+*PASSO 2: Criar novo passageiro*
+
+- POST http://localhost:8080/passengers
+- Body(json):
+{
+  "name": "Pedro Almeida",
+  "birthDate": "1992-07-15"
+}
+
+*PASSO 3: Criar viagem*
+
+- POST http://localhost:8080/travels/passenger/1 --> http://localhost:8080/travels/passenger/{id do passageiro}
+- Body(json):
+{
+  "origin": "Shopping Iguatemi",
+  "destination": "Aeroporto Internacional"
+}
+
+*PASSO 4: Aceitar viagem*
+
+- PATCH http://localhost:8080/travels/1/accept/1 --> http://localhost:8080/travels/{id do motorista}/accept/{id da viagem aceita}
+
+*PASSO 6: Finalizar viagem*
+
+- PATCH http://localhost:8080/travels/3/finish/1 --> http://localhost:8080/travels/{id do motorista}/accept/{id da viagem terminada}
+
+
+**VALIDAÇÕES**
+
+404 NOT_FOUND - Quando tentou buscar viagem inexistente
+Validação @Impar - Rejeitou número 122 (par) com mensagem "número não é impar"
+Validação @Size - Rejeitou nome "A" (muito curto) com mensagem "Tamanho deve ser entre 3 e 50 caracteres"
+
+
+**H2 CONSOLE**
+
+*Acessar o H2 Console:*
+
+    - http://localhost:8080/h2-console
 
     Configurações:
 
@@ -14,8 +60,7 @@ Para acessar o H2 Console:
 
     Clique em "Connect"
 
-Queries úteis no H2:
-sql
+*Queries úteis no H2:*
 
 -- Ver todas as tabelas
 SHOW TABLES;
@@ -25,65 +70,3 @@ SELECT * FROM driver;
 
 -- Ver todos os passageiros
 SELECT * FROM passenger;
-
--- Ver todas as viagens com status
-SELECT 
-    t.id,
-    t.origin,
-    t.destination,
-    t.status,
-    t.creation_date,
-    t.acceptance_date,
-    p.name as passenger_name,
-    d.name as driver_name
-FROM travel_request t
-LEFT JOIN passenger p ON t.passenger_id = p.id
-LEFT JOIN driver d ON t.driver_id = d.id;
-
--- Ver contagem de viagens por status
-SELECT status, COUNT(*) as quantidade 
-FROM travel_request 
-GROUP BY status;
-
--- Limpar todas as tabelas (cuidado!)
--- DROP ALL OBJECTS;
-
-
-
-FLUXO COMPLETO DE UMA VIAGEM:
-
-PASSO 1: Criar nova viagem
-http
-
-POST http://localhost:8080/travels/passenger/2
-Content-Type: application/json
-
-{
-  "origin": "Restaurante Central",
-  "destination": "Hotel Plaza"
-}
-
-PASSO 2: Verificar status CREATED
-http
-
-GET http://localhost:8080/travels/3
-
-PASSO 3: Aceitar viagem
-http
-
-PATCH http://localhost:8080/travels/3/accept/1
-
-PASSO 4: Tentar aceitar novamente (deve falhar)
-http
-
-PATCH http://localhost:8080/travels/3/accept/2
-
-PASSO 5: Finalizar viagem
-http
-
-PATCH http://localhost:8080/travels/3/finish/1
-
-PASSO 6: Tentar aceitar viagem finalizada (deve falhar)
-http
-
-PATCH http://localhost:8080/travels/3/accept/1

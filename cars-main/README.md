@@ -39,9 +39,9 @@
 
 **VALIDAÇÕES**
 
-404 NOT_FOUND - Quando tentou buscar viagem inexistente
-Validação @Impar - Rejeitou número 122 (par) com mensagem "número não é impar"
-Validação @Size - Rejeitou nome "A" (muito curto) com mensagem "Tamanho deve ser entre 3 e 50 caracteres"
+- 404 NOT_FOUND - Quando tentou buscar viagem inexistente
+- Validação @Impar - Rejeitou número 122 (par) com mensagem "número não é impar"
+- Validação @Size - Rejeitou nome "A" (muito curto) com mensagem "Tamanho deve ser entre 3 e 50 caracteres"
 
 
 **H2 CONSOLE**
@@ -70,3 +70,4 @@ SELECT * FROM driver;
 
 -- Ver todos os passageiros
 SELECT * FROM passenger;
+
